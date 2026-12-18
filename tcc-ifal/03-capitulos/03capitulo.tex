@@ -1,0 +1,97 @@
+\chapter{Figuras e tabelas}
+
+\thispagestyle{fancy} %% NÃO MEXA
+
+\section{Figuras} 
+
+Para exibir a fonte de uma imagem em LaTeX de forma personalizada — com tamanho de fonte 10pt, espaçamento simples, alinhamento à esquerda e largura igual à da imagem — usamos:
+
+\begin{center}
+\begin{verbatim}
+\imagefont{0.xx}{Coloque a fonte da imagem}
+\end{verbatim}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \caption{Caption}
+    \label{fig:enter-label}
+    \includegraphics[width=0.5\linewidth]{02-pre-textual/01-capa/logo.png}
+    \fonte{0.5}{Caption}
+\end{figure}
+
+Onde \textbf{0.xx} corresponde à largura da imagem. Com isso, o texto da fonte aparece logo abaixo da imagem, com o mesmo comprimento horizontal, perfeitamente alinhado à esquerda e formatado de acordo com os requisitos acadêmicos ou editoriais que exigem padronização visual. 
+
+\begin{figure}[H]
+	\centering
+	\caption{Subfigura}
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\includegraphics[width=0.65\textwidth]{05-figuras/pi.png}
+        \caption{}
+	\end{subfigure}%
+	\hfill
+	\begin{subfigure}[b]{0.4\textwidth}
+		\centering
+		\includegraphics[width=0.65\textwidth]{05-figuras/pi.png}
+        \caption{}
+	\end{subfigure}
+	%\label{fig:estadorc}%\vspace{-0.6cm}
+	\fonte{0.8}{Aqui}
+\end{figure}
+
+\section{Tabelas}
+
+A tabela \ref{tab:coloque-aqui} foi construída utilizando o ambiente \texttt{tallabnttblr}, uma variação do ambiente \texttt{tblr} fornecido pelo pacote \texttt{tabularray}, formatada segundo as normas da ABNT. Esse ambiente facilita a criação de tabelas com estrutura padronizada, especialmente em trabalhos acadêmicos que exigem rigor na apresentação dos dados.
+
+O ambiente é iniciado com \verb|\begin{table}[H]|, que define um bloco de tabela flutuante. O argumento \verb|[H]| (fornecido pelo pacote \texttt{float}) instrui o \LaTeX{} a posicionar a tabela exatamente no ponto onde ela aparece no código, sem deixá-la flutuar automaticamente para o topo ou base da página.
+
+Em seguida, o comando \verb|\centering| centraliza a tabela no espaço disponível. O ambiente \texttt{tallabnttblr} é iniciado com várias opções entre colchetes:
+
+\begin{itemize}
+  \item \verb|theme=abnt| aplica o estilo visual da ABNT, com linhas verticais e horizontais visíveis, fontes adequadas e espaçamento padronizado.
+  \item \verb|caption={Título da tabels}| define o título da tabela que será exibido no topo.
+  \item \verb|label={tab:coloque-aqui}| atribui uma etiqueta interna à tabela, permitindo que ela seja referenciada automaticamente no texto com \verb|\ref{tab:coloque-aqui}|.
+  \item \verb|remark{Fonte}={Adaptado de Lachtermacher (2016)}| adiciona a fonte da tabela (ou de seus dados) ao final, conforme exigido pelas normas da ABNT.
+\end{itemize}
+
+Logo após as opções, o corpo da tabela é especificado com algumas configurações importantes:
+
+\begin{itemize}
+  \item \verb|colspec = {X[c]X[c]X[c]X[c]}| define quatro colunas com largura ajustável automaticamente (por \texttt{X}) e alinhamento centralizado (\texttt{[c]}).
+  \item \verb|rowspec={X[m]X[m]X[m]X[m]}| aplica o mesmo princípio para as linhas, usando alinhamento vertical no meio (\texttt{[m]}).
+  \item \verb|hlines, vlines| ativam a exibição de linhas horizontais e verticais, respectivamente, melhorando a legibilidade.
+  \item \verb|width=0.95\textwidth| limita a largura da tabela a 95\% da largura do texto, garantindo que ela não ultrapasse as margens do documento.
+\end{itemize}
+
+O conteúdo da tabela é organizado da seguinte forma: a primeira linha contém os títulos das colunas — dois produtos e uma coluna de disponibilidade de recursos. As demais linhas listam os insumos e fatores produtivos (matérias-primas e mão de obra especializada) utilizados na produção dos dois produtos, bem como o lucro unitário de cada um. Cada célula contém os dados correspondentes, como a quantidade de matéria-prima por unidade produzida ou a disponibilidade total daquele recurso.
+
+Por fim, a última linha mostra o lucro por unidade de cada produto, e a coluna de disponibilidade permanece em branco, pois esse dado não é aplicável nesse caso.
+
+Essa estrutura é útil, por exemplo, em problemas de \textbf{programação linear}, onde se deseja maximizar o lucro respeitando restrições de insumos e capacidades produtivas. A tabela resume visualmente os coeficientes e restrições que seriam posteriormente utilizados na formulação de um modelo matemático.
+
+
+
+\begin{table}[H]
+\centering
+\begin{tallabnttblr}
+[
+theme=abnt,
+caption={Título da tabels},
+label={tab:coloque-aqui},
+remark{Fonte}={Adaptado de Lachtermacher (2016)},
+]
+{
+colspec = {X[c]X[c]X[c]X[c]}, % largura automatica das colunas
+rowspec={X[m]X[m]X[m]X[m]},
+hlines, vlines,
+width=0.95\textwidth
+}
+& Produto 1 & Produto 2 & Disponibilidade \\
+Matéria Prima A & 70 kg/unidade & 70 kg/unidade & 4900 kg \\
+Matéria Prima B & 90 kg/unidade & 50 kg/unidade & 4500 kg \\
+Mão de Obra Especializada P1 & 2 H-h/unidade &  & 80 H-h \\
+Mão de Obra Especializada P2 &  & 3 H-h/unidade & 180 H-h \\
+Lucro & 20 R\$/unidade & 60 R\$/unidade & \\
+\end{tallabnttblr}
+\end{table}

@@ -1,0 +1,98 @@
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+%% Elementos Pré Textuais
+%% ----------------------
+%% 
+%%  1. Capa (obrigatório)
+%%  2. Folha de rosto (obrigatório)
+%%  3. Errata (opcional)
+%%  4. Folha de aprovação (obrigatório)
+%%  5. Dedicatória (opcional)
+%%  6. Agradecimentos (opcional)
+%%  7. Epígrafe (opcional)
+%%  8. Resumo (obrigatório)
+%%  9. Abstract/Resumo em outra língua (obrigatório)
+%% 10. Lista de Ilustrações (opcional)
+%% 11. Lista de Tabelas (opcional)
+%% 12. Lista de Abreviaturas e Siglas (opcional)
+%% 13. Lista de Símbolos (opcional)
+%% 14. Sumário (obrigatório)
+%% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%
+
+%% 01: Capa
+\imprimircapa
+
+
+
+%% 02: Folha de Rosto
+%% OBS: O asterisco indica que haverá ficha bibliográfica (só funciona para impressão frente-e-verso)
+\imprimirfolhaderosto*
+
+
+\input{02-pre-textual/01.folha-de-rosto}
+
+\input{02-pre-textual/02.folha-em-branco}
+
+%% Ficha Catalográfica (acho que é melhor adicionar via \includepdf depois)
+%\input{pre-textual/ficha-catalografica}
+
+
+%% 03: Errata
+%\input{pre-textual/errata}
+
+
+
+%% 04: Folha de Aprovação
+\imprimirfolhadeaprovacao
+%% Use esta se forem 4 membros na banca:
+%\imprimirfolhadeaprovacaoduascolunas
+
+
+
+%% 05: Dedicatória
+\input{02-pre-textual/03.dedicatoria}
+
+
+
+%% 06: Agradecimentos
+\input{02-pre-textual/04.agradecimentos}
+
+
+
+%% 07: Epígrafe
+\input{02-pre-textual/05.epigrafe}
+
+
+
+%% 08: Resumo
+\input{02-pre-textual/06.resumo}
+
+%% 09: Abstract/Resumo em língua estrangeira
+\input{02-pre-textual/07.abstract}
+
+
+
+%% 10: Lista de Ilustrações
+\input{02-pre-textual/08.lista-de-ilustracoes}
+
+
+
+%% 11: Lista de Tabelas
+\input{02-pre-textual/09.lista-de-tabelas}
+
+
+
+%% 12: Lista de Abreviaturas e Siglas
+\input{02-pre-textual/10.siglas}
+
+
+
+%% 13: Lista de Símbolos
+\input{02-pre-textual/11.simbolos}
+
+
+
+%% 14: Sumário (o asterisco retira o próprio sumário do sumário)
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
